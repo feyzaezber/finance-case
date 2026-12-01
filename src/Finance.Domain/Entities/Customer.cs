@@ -1,5 +1,6 @@
 ﻿namespace Finance.Domain.Entities;
 
+//müşteri bilgilerimizi tutan sınıf
 public class Customer
 {
     public Guid Id { get; private set; } = Guid.NewGuid();

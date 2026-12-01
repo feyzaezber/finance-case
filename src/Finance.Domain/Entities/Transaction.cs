@@ -2,6 +2,7 @@
 
 namespace Finance.Domain.Entities;
 
+//Bu sınıf, sistemde gerçekleşen finansal hareketleri temsil ediyor.
 public class Transaction
 {
     public Guid Id { get; private set; } = Guid.NewGuid();
@@ -22,7 +23,7 @@ public class Transaction
     public Transaction(TransactionType type, Guid? sourceId, Guid? destinationId,
         decimal amount, string currency, string? idempotencyKey)
     {
-        ReferenceNumber = GenerateReference();
+        ReferenceNumber = GenerateReference(); //İşlem için otomatik bir referans numarası üretiyoruz.
         Type = type;
         SourceAccountId = sourceId;
         DestinationAccountId = destinationId;
