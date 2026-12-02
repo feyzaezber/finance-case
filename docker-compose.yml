@@ -26,6 +26,7 @@
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=YuiFinanceDb;Username=postgres;Password=YuiFinance123!"
+      ApiKey: ${API_KEY:?API_KEY ortam değişkeni tanımlanmalı}
     ports:
       - "8081:8080"
 
