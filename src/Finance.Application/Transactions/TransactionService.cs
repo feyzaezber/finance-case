@@ -105,7 +105,7 @@ public class TransactionService(
             await unitOfWork.SaveChangesAsync(ct);
             await scope.CommitAsync(ct);
 
-            return ToResponse(transaction);
+            return transaction.ToResponse();
         }
         catch (DomainException ex)
             when (ex is not NotFoundException && currency is not null)

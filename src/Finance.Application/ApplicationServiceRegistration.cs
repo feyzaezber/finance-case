@@ -13,6 +13,7 @@ public static class ApplicationServiceRegistration
         services.AddScoped<ICustomerService, CustomerService>(); //AddScoped: Her HTTP isteği kapsamında ilgili servis için bir örnek oluşturulmasını sağlar.
         services.AddScoped<IAccountService, AccountService>();
         services.AddScoped<ITransactionService, TransactionService>();
+        services.AddScoped<ITransactionQueryService, TransactionQueryService>();
 
         services.AddValidatorsFromAssemblyContaining<SaveCustomerRequestValidator>(); //AddValidatorsFromAssemblyContaining: Application katmanındaki FluentValidation doğrulayıcılarını otomatik bulup kaydeder.
         return services;
