@@ -5,7 +5,7 @@ using Finance.Infrastructure.Persistence;
 using Finance.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-
+using Finance.Application.Reports;
 
 namespace Finance.Infrastructure;
 
@@ -23,6 +23,7 @@ public static class DependencyInjection
         services.AddScoped<IAccountRepository, AccountRepository>();
         services.AddScoped<ITransactionRepository, TransactionRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<IReportRepository, ReportRepository>();
 
         return services;
     }

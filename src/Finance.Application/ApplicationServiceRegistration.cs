@@ -1,8 +1,9 @@
-﻿using FluentValidation;
+﻿using Finance.Application.Accounts;
 using Finance.Application.Customers;
-using Microsoft.Extensions.DependencyInjection;
-using Finance.Application.Accounts;
+using Finance.Application.Reports;
 using Finance.Application.Transactions;
+using FluentValidation;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Finance.Application;
 
@@ -14,6 +15,7 @@ public static class ApplicationServiceRegistration
         services.AddScoped<IAccountService, AccountService>();
         services.AddScoped<ITransactionService, TransactionService>();
         services.AddScoped<ITransactionQueryService, TransactionQueryService>();
+        services.AddScoped<IReportService, ReportService>();
 
         services.AddValidatorsFromAssemblyContaining<SaveCustomerRequestValidator>(); //AddValidatorsFromAssemblyContaining: Application katmanındaki FluentValidation doğrulayıcılarını otomatik bulup kaydeder.
         return services;
