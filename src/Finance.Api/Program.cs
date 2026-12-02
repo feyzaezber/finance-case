@@ -1,6 +1,8 @@
 using Finance.Api.Middleware;
 using Finance.Application;
 using Finance.Infrastructure;
+using Finance.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 
 
@@ -16,6 +18,12 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<FinanceDbContext>();
+    db.Database.Migrate();
+}
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
