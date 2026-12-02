@@ -10,3 +10,9 @@ public class AccountNotActiveException(Guid accountId)
 
 //Neden kendi Exception sınıflarımızı oluşturduk?
 //İş kurallarına özgü hataları daha anlamlı şekilde yönetmek, hata türlerini birbirinden ayırmak ve uygulamanın hata yönetimini kolaylaştırmak için.
+
+// Kayıt bulunamadı (API'de 404 dönecek)
+public class NotFoundException(string message) : DomainException(message);
+
+// Çakışma, örneğin aynı e-posta zaten kayıtlı (API'de 409 dönecek)
+public class ConflictException(string message) : DomainException(message);

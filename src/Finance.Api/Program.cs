@@ -1,11 +1,15 @@
 using Finance.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Finance.Application;
+using Finance.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure();
 builder.Services.AddDbContext<FinanceDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")));
