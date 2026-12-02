@@ -1,13 +1,11 @@
-﻿using Finance.Application.Customers;
-using Finance.Infrastructure.Persistence.Repositories;
-using Microsoft.Extensions.DependencyInjection;
-using Finance.Application.Accounts;
-
+﻿using Finance.Application.Accounts;
 using Finance.Application.Customers;
+using Finance.Application.Transactions;
 using Finance.Infrastructure.Persistence;
 using Finance.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+
 
 namespace Finance.Infrastructure;
 
@@ -23,6 +21,8 @@ public static class DependencyInjection
         // Repository kayıtları: arayüz -> gerçek sınıf
         services.AddScoped<ICustomerRepository, CustomerRepository>();
         services.AddScoped<IAccountRepository, AccountRepository>();
+        services.AddScoped<ITransactionRepository, TransactionRepository>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         return services;
     }

@@ -25,4 +25,13 @@ public class AccountRepository(FinanceDbContext db) : IAccountRepository
     }
 
     public Task SaveChangesAsync(CancellationToken ct) => db.SaveChangesAsync(ct);
+
+
+    public async Task<IReadOnlyList<Account>> LockForUpdateAsync(
+        Guid[] ids,
+        CancellationToken ct)
+        => await db.Accounts
+            .FromSql($"""SELECT * FROM accounts WHERE "Id" = ANY({ids}) ORDER BY "Id" FOR UPDATE""")
+            .ToListAsync(ct);
+
 }
