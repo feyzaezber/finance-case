@@ -2,13 +2,24 @@
 using Finance.Infrastructure.Persistence.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 
+using Finance.Application.Customers;
+using Finance.Infrastructure.Persistence;
+using Finance.Infrastructure.Persistence.Repositories;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+
 namespace Finance.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructure( //AddInfrastructure: Altyapı katmanındaki servisleri tek noktadan kaydetmemizi sağlıyor.
-        this IServiceCollection services)
+    // AddInfrastructure: Altyapı katmanındaki servisleri tek noktadan kaydetmemizi sağlıyor.
+    public static IServiceCollection AddInfrastructure(
+        this IServiceCollection services, string connectionString)
     {
+        // Veritabanı bağlantısı: UseNpgsql bilgisi sadece Infrastructure'da kalır
+        services.AddDbContext<FinanceDbContext>(options => options.UseNpgsql(connectionString));
+
+        // Repository kayıtları: arayüz -> gerçek sınıf
         services.AddScoped<ICustomerRepository, CustomerRepository>();
 
         return services;
